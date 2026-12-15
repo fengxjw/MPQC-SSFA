@@ -19,3 +19,21 @@ __pycache__/
 /tables/
 /regenerated/
 /replication/
+
+# Local artifacts even when a custom work or data directory is used
+assembly_manifest.json
+preparation_manifest.json
+seismic_information_ranking.json
+split_manifest.json
+resolved_config.json
+normalization.json
+pseudo_manifest.json
+pseudo_manifest.jsonl
+diagnostic_snapshots/
+**/outputs/seed-*/
+**/checkpoints/seed-*/
+**/pretrain/seed-*/
+*.log
+*.tmp
+.env.*
+.ipynb_checkpoints/
