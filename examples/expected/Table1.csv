@@ -1,0 +1,5 @@
+Set,Sections,Role
+L,5,Manual supervision and prototype construction
+U,488,Unlabeled training and post-training evaluation
+V,60,Validation and model selection
+G,48,Guard sections; excluded from training and evaluation

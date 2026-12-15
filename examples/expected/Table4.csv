@@ -1,0 +1,9 @@
+Group,Configuration,U mIoU,U PA,U MCA,V mIoU,Decrease (points)
+R0,Full framework,85.56,96.37,91.61,87.45,-
+R1,"Supervised, random initialization",84.00,96.15,90.01,85.07,1.56
+R2,Basic pseudo-labels,82.21,95.72,88.01,83.85,3.35
+R3,Without masked pretraining,82.04,95.65,88.77,82.89,3.52
+R4,Without reliability control,84.52,96.25,90.29,85.94,1.04
+R5,Without prototype components,81.60,95.77,88.71,84.13,3.96
+R6,Without quantity control,82.19,95.76,88.30,83.82,3.37
+R7,Unit training weights,82.19,95.93,88.01,84.71,3.37
