@@ -1,0 +1,5 @@
+numpy
+matplotlib
+psutil
+torch==2.5.1
+torchvision==0.20.1

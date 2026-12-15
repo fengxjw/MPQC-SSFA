@@ -1,0 +1,98 @@
+Parameter guide to the accompanying implementation
+===================================================
+All settings refer to the reported F3 partition and the methods already
+described in the manuscript. settings.json is the machine-readable source
+for run.py. Values fixed in the implementation are identified below.
+Names in parentheses are Python modules under ssfs_semisup/.
+
+Partition and inputs (Figures 3-4 and Table 1)
+----------------------------------------------
+The original training arrays and two test blocks supply the 601 x 901 x
+255 volume. Exclude V and G before ranking candidate inlines. For ranking,
+standardize each section and compute the 10th, 50th and 90th percentiles,
+mean absolute differences along each axis, histogram entropy (16 bins
+over [-4,4]) and mean and standard deviation on a 4 x 4 grid. Center
+descriptors by their median and divide by the 75th percentile of absolute
+deviations, bounded below by 1e-6. The greedy score is 0.35 times the
+descriptor norm plus 0.65 times the shortest distance to a selected
+descriptor (zero initially), plus 0.01 times a uniform draw in [0,1).
+Use seed 20260804, exclude adjacent sections, and retain enough
+nonadjacent candidates to complete the selection. No labels enter this
+ranking (split.py). Normalization for learning uses the mean and standard
+deviation across all amplitudes in D (dataset.py).
+
+Figure 1a and equation 1 (pretrain.py, network.py)
+---------------------------------------------------
+Use 4096 random 128 x 128 crops per epoch in batches of 8. Mask
+16 x 16 blocks to at least 40% coverage. Minimize Smooth L1 over masked
+pixels only, using AdamW for 20 epochs, cosine decay from 3e-4 to 1e-6,
+weight decay 1e-4 and gradient norm clipping at 1. The ResNet18 encoder
+starts without pretrained external weights. Pool at scales 1, 2, 3, 6.
+The feature pyramid produces 96 channels. Transfer all layers except
+the final 3 x 3 classifier to the six-class model.
+
+Figures 1b and 1c, equations 7-13 (trainer.py, model.py, objective.py)
+----------------------------------------------------------------------
+Use windows of 256 traces, stride 128, padded to 256 x 256. Use AdamW
+for 50 epochs with batch size 2, cosine decay from 3e-4 to 1e-5,
+weight decay 1e-4 and gradient norm clipping at 1. Use manual labels
+only during the first 5 epochs of MPQC-SSFA. From epoch 6 the scale
+multiplying the additional losses increases linearly over 10 epochs.
+Coefficients in order (manual, pseudo, consistency, prototype, balance)
+are 1, 1, 0.5, 0.10 and 0.02. Focal gamma is 2, Dice smoothing is 1,
+prototype temperature is 0.20, and the balance target is uniform.
+
+The teacher starts as a copy of the student. On optimizer update t
+(starting at 1), its EMA decay is min(0.999, 1 - 1/(t+1)). Model buffers
+are copied from the student. A common lateral flip has probability 0.5
+and the common lateral shift is an integer in [-8,8]. The student also
+receives amplitude scaling in [0.9,1.1], Gaussian noise of standard
+deviation 0.03 and a local mask of approximate area fraction 0.05
+(augmentations.py).
+
+Figure 2 and equations 2-6 (calibration.py, pseudo_bank.py)
+-----------------------------------------------------------
+Refresh before epochs 6, 16, 26, 36 and 46 (one-based). Fit temperature
+on up to 200000 labeled training pixels by minimizing negative log
+likelihood over 51 equally spaced values from 0.5 to 3.0. The six views
+combine the original and flipped orientations with amplitude factors
+0.97, 1 and 1.03. Restore the spatial coordinates before fusion.
+
+At zero-based epoch j the base confidence threshold is 0.95 - 0.10*j/49.
+The offset is -0.02 for C4 and C5 and zero for C0-C3. The threshold
+floor is 0.80. Use maximum normalized entropy 0.35, maximum view variance
+0.01, minimum agreement 0.83, teacher-student class agreement and minimum
+mapped prototype similarity 0.55. The variance scale beta is 0.02.
+Variance is the mean across classes of population variances across views.
+Agreement is the fraction of views predicting the fused class.
+
+For overlapping candidate windows, prefer accepted candidates, then
+the larger quality score. This step differs from probability averaging
+during final inference. Limit newly admitted pixels at each refresh to
+10% of all D pixels, followed by class-count suppression with coefficient
+0.35. The per-class limit is computed from the other classes' counts
+before suppression. This does not force the final class share below 35%.
+Ranking for reduction uses 2048 score bins. Accepted pixels retain
+their quality as training weight unless the configuration specifies
+unit weights. See the per-group switches in settings.json.
+
+Adapted comparisons (baselines.py and losses.py)
+-------------------------------------------------
+The segmentation backbone and optimizer schedule are shared. For CONSS,
+use weak and strong thresholds 0.7 and 0.9, temperature 0.5, 128 queries,
+128 negatives per query and label smoothing 0.1. The contrastive term
+uses the projected features after supervised warm-up. For Mean Teacher,
+use noise standard deviation 0.03, maximum consistency coefficient 6,
+a 10-epoch exponential ramp and maximum EMA decay 0.999. Mean Teacher
+uses paired labeled and unlabeled batches from the first epoch. The
+batch size is 2 per stream. Neither baseline uses masked pretraining.
+
+Selection and evaluation (Tables 2-5 and Figures 5-6)
+-----------------------------------------------------
+Keep the checkpoint when the whole-inline mIoU on V improves by more
+than 0.0001 on the 0-1 scale. Select the teacher for MPQC-SSFA, its
+ablation configurations and Mean Teacher, and the segmenter for CONSS.
+Average class probabilities over overlapping windows for final reporting.
+Exclude padded locations. Accumulate all pixels in each region before
+computing the metrics. See PROTOCOL.txt for the table identifiers, archive
+formats, execution sequence and figure-specific inputs.

@@ -1,0 +1,156 @@
+Semi-supervised seismic facies analysis integrating masked pretraining
+and pseudo-label quality control
+====================================================================
+
+Reproduction code for the Netherlands F3 study. Run commands from the extracted
+directory. Paths below are relative to that directory. The source is
+organized around the methods, seeds and split described in the paper.
+
+1. Check the reported numbers without fitting a network
+--------------------------------------------------------
+With Python and NumPy installed, run
+
+    python report.py --tables-only
+
+This reads integer confusion counts from evidence/ and writes Tables 1-5
+to report/. The script prints U mIoU and C5 differences and the refresh
+coverage discussed in the paper. With Matplotlib installed, running
+python report.py also plots the split and seed-17 confusion matrices.
+The tables in this mode are an arithmetic check, not new training runs.
+
+Use the full volume as described below for the seismic sections and
+to calculate the local recall values and section mIoUs in Figure 6.
+The two input sections are the examples selected for the manuscript.
+They were selected after model selection, not as a blind test.
+
+2. Environment and data
+-----------------------
+The recorded training environment used Python 3.10, PyTorch 2.5.1,
+torchvision 0.20.1, CUDA 12.1 and a single GPU with 32 GB of memory.
+Install the matching PyTorch and torchvision builds for the platform.
+The remaining Python packages are in requirements.txt. The training
+path uses mixed bfloat16 precision for segmentation on CUDA. To exercise
+the code on a CPU, append --device cpu to train, evaluate or all. This
+uses float32 and is computationally expensive. Only load checkpoints
+created locally by these scripts. Use a fresh work directory for a new
+replication. Allow room for the volume, optimizer states and dense
+pseudo-label arrays. The complete run retains checkpoints for each job.
+
+Obtain the seismic and label arrays described by Alaudah et al. (2019),
+A machine-learning benchmark for facies classification, Interpretation,
+7, SE175-SE187, https://doi.org/10.1190/INT-2018-0249.1
+Data instructions from the benchmark authors:
+https://github.com/yalaudah/facies_classification_benchmark
+Follow the benchmark provider's conditions of use. No third-party data
+volume, external software distribution or model checkpoint is bundled.
+
+Supply the six NumPy files in this layout (inline, crossline, time):
+
+    data/train/train_seismic.npy           401 x 701 x 255
+    data/train/train_labels.npy            401 x 701 x 255
+    data/test_once/test1_seismic.npy       200 x 701 x 255
+    data/test_once/test1_labels.npy        200 x 701 x 255
+    data/test_once/test2_seismic.npy       601 x 200 x 255
+    data/test_once/test2_labels.npy        601 x 200 x 255
+
+    python assemble.py --source-root data --output-root volume
+    python run.py prepare
+    python report.py --volume volume --split work/split/split_manifest.json
+
+The assembly manifest lists SHA-256 hashes. The study used the following
+assembled arrays of shape 601 x 901 x 255:
+
+full_seismic.npy (float64)
+9a242882565d7d7ff4bab14317d7ddb558b46036d30978a1f1973159fb7018a1
+full_labels.npy (int8)
+b5ed23f6399cfce125b7213f963fa90eb7995ccfc7589cda7e43eea03d33fc97
+
+The original file blocks are reassembled before making the paper's own
+within-volume partition. Their file names do not define an independent
+test set for this study. All indices are zero-based. L = 0, 2, 391, 551,
+600. D contains 493 inlines and U contains the remaining 488 in D. The
+three validation blocks are 240-259, 400-419 and 500-519, with eight
+guard sections on each side. V has 60 additional interpreted inlines.
+Only amplitudes enter the section ranking. Training uses labels on L.
+Validation uses V for checkpoint selection. The U amplitudes enter
+training. U class labels are used for evaluation after model selection.
+
+3. Repeat training and evaluation
+----------------------------------
+For the full MPQC-SSFA configuration at seed 17, after preparation:
+
+    python run.py train mpqc 17
+    python run.py evaluate mpqc 17
+
+Use conss or meanteacher in place of mpqc for the adapted comparisons.
+The three comparison seeds are 17, 29 and 43. The MPQC-SSFA command
+pretrains, transfers the nonclassifier layers and trains segmentation.
+V mIoU on whole inlines selects the checkpoint. Evaluation then averages
+probabilities from overlapping windows on each inline in U and V before
+argmax. Raw counts go to work/counts/. An individual run does not supply
+the complete set of files required by report.py.
+
+For the full sequence, including the separate ablation runs at seed 17,
+use a clean directory after assembling the volume:
+
+    python run.py all
+    python report.py --counts work/counts --volume volume --split work/split/split_manifest.json --out regenerated
+
+The all command prepares the split, fits every requested model, then
+evaluates the selected models. Jobs are serial. Existing checkpoints
+can be reused. The shared pretraining runs for the main comparison and
+the ablations are stored separately. Software, hardware, floating-point
+precision and random-number implementations can affect new results.
+The archived counts are never inputs to training or model selection.
+
+4. Code and manuscript correspondence
+---------------------------------------
+PARAMETERS.txt maps the values to figures, equations and source modules.
+settings.json contains the resolved configuration for each job, without
+the original machine paths. The comparison implementations use their
+own comparison block for method-specific settings. The shared MPQC
+loss and pseudo-label settings are inactive in those baselines.
+
+Figure 1 is a workflow schematic. See run.py, ssfs_semisup/network.py,
+pretrain.py, model.py and trainer.py. Equation 1 is implemented in
+pretrain.py. The classifier is replaced after masked reconstruction.
+Figure 2 is a schematic of the screening and update steps in
+augmentations.py, calibration.py, model.py and pseudo_bank.py
+(equations 2-6). The score is used for ranking before training weights
+are assigned. See focal_dice.py and objective.py for equations 7-13.
+The two schematics in the manuscript are explanatory artwork.
+The comparison methods are in baselines.py and losses.py.
+
+Figure 3 uses inline 300, crossline 450 and sample 254 plus inline 0.
+Figure 4 and Table 1 use split.py and preparation.py. A split manifest
+is used if --split is specified. Otherwise Table 1 and Figure 4 use
+the stated indices. Figures 3-6 are replotted from the data, with
+schematic proportions and display annotations reconstructed for review.
+Figure 5 uses row-normalized U counts at seed 17. Figure 6 uses inlines
+340 and 168 for seed 17. The archived predicted class maps are stored
+losslessly as class:length runs, one row per time sample, with 901
+crossline pixels per row. Labels are read from the benchmark volume.
+The B check uses crosslines 430-579 and time samples 185-254, covering
+the indicated C5 body. Display box edges were reconstructed from the
+figure. The quantitative check uses the true C5 pixels inside that box.
+
+Tables 2 and 3 use the three seed-specific confusion matrices per method,
+with true classes on rows, predicted classes on columns and class order
+C0-C5. Equations 14-15 are evaluated on pooled pixel counts within a
+region. report.py uses the population standard deviation and computes
+differences before rounding. CSV entries use +/- for mean and SD.
+
+Tables 4 and 5 use the manuscript group IDs at seed 17:
+    R0  full framework, separate run from the three-seed comparison
+    R1  supervised, random initialization
+    R2  basic pseudo-label baseline
+    R3  without masked pretraining
+    R4  without reliability control
+    R5  without prototype components
+    R6  without quantity control
+    R7  unit training weights
+The pretrained_control job supplies only the comparison discussed in
+the classwise results. It does not add a row to either table.
+evidence/refresh.csv holds only the refresh counts discussed in the text.
+Coverage uses all 488 x 901 x 255 U pixels as denominator. The C2 share
+uses the total accepted pixel count at epoch 16 as denominator.

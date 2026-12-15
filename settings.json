@@ -1,0 +1,2030 @@
+{
+  "mpqc": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "mpqc"
+    }
+  },
+  "conss": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": false,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 0.0,
+        "consistency": 0.0,
+        "prototype": 0.0,
+        "balance": 0.0
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": false,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "conss"
+    },
+    "comparison": {
+      "conss": {
+        "weak_threshold": 0.7,
+        "strong_threshold": 0.9,
+        "temperature": 0.5,
+        "num_queries": 128,
+        "num_negatives": 128,
+        "label_smoothing": 0.1
+      }
+    }
+  },
+  "meanteacher": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": false,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 0.0,
+        "consistency": 0.0,
+        "prototype": 0.0,
+        "balance": 0.0
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": false,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "meanteacher"
+    },
+    "comparison": {
+      "meanteacher": {
+        "noise_std": 0.03,
+        "consistency_weight": 6.0,
+        "ramp_epochs": 10,
+        "ema_decay": 0.999
+      }
+    }
+  },
+  "R0": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R0"
+    }
+  },
+  "R1": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": false,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 0.0,
+        "consistency": 0.0,
+        "prototype": 0.0,
+        "balance": 0.0
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": false,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R1"
+    }
+  },
+  "pretrained_control": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 0.0,
+        "consistency": 0.0,
+        "prototype": 0.0,
+        "balance": 0.0
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": false,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "pretrained_control"
+    }
+  },
+  "R2": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.0,
+        "balance": 0.0
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": false,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 1.0,
+      "maximum_new_pixel_fraction_per_refresh": 1.0,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": false,
+      "reliability_weight": false,
+      "prototype_gate": false,
+      "prototype_weight": false
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "uniform",
+      "snapshot_sections": 3,
+      "id": "R2"
+    }
+  },
+  "R3": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": false,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R3"
+    }
+  },
+  "R4": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": false,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": false,
+      "reliability_weight": false,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R4"
+    }
+  },
+  "R5": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.0,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": false,
+      "prototype_weight": false
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R5"
+    }
+  },
+  "R6": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 1.0,
+      "maximum_new_pixel_fraction_per_refresh": 1.0,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "quality",
+      "snapshot_sections": 3,
+      "id": "R6"
+    }
+  },
+  "R7": {
+    "experiment": {
+      "id": "MPQC-SSFA",
+      "seeds": [
+        17
+      ],
+      "deterministic": true
+    },
+    "data": {
+      "shape": [
+        601,
+        901,
+        255
+      ],
+      "classes": 6,
+      "normalization_sample_size": 2000000,
+      "normalization_seed": 20260804,
+      "windowing": {
+        "enabled": true,
+        "size": 256,
+        "step": 128
+      }
+    },
+    "split": {
+      "validation_block": [
+        240,
+        259
+      ],
+      "validation_blocks": [
+        [
+          240,
+          259
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          500,
+          519
+        ]
+      ],
+      "guard_sections": 8
+    },
+    "fewshot": {
+      "ratios": [
+        0.01
+      ],
+      "active_ratio": 0.01,
+      "selection_seed": 20260804,
+      "selection_method": "seismic_information_non_adjacent",
+      "minimum_labeled_section_gap": 1
+    },
+    "self_supervised": {
+      "enabled": true,
+      "method": "masked_seismic_amplitude_reconstruction",
+      "patch_size": [
+        128,
+        128
+      ],
+      "mask_block": [
+        16,
+        16
+      ],
+      "mask_fraction": 0.4,
+      "samples_per_epoch": 4096,
+      "batch_size": 8,
+      "epochs": 20,
+      "num_workers": 4,
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "model": {
+      "architecture": "upernet_resnet18",
+      "output_multiple": 32
+    },
+    "training": {
+      "epochs": 50,
+      "warmup_epochs": 5,
+      "batch_size": 2,
+      "num_workers": 4,
+      "precision": "bf16",
+      "learning_rate": 0.0003,
+      "minimum_learning_rate": 1e-05,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0,
+      "focal_gamma": 2.0,
+      "prototype_temperature": 0.2,
+      "pseudo_refresh_epochs": 10,
+      "unlabeled_ramp_epochs": 10,
+      "early_stopping_patience": 51,
+      "early_stopping_min_delta": 0.0001,
+      "loss_weights": {
+        "supervised": 1.0,
+        "pseudo": 1.0,
+        "consistency": 0.5,
+        "prototype": 0.1,
+        "balance": 0.02
+      },
+      "balance_target": [
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667,
+        0.1666667
+      ],
+      "teacher": {
+        "method": "ema",
+        "ema_decay": 0.999
+      },
+      "augmentation": {
+        "crossline_flip_probability": 0.5,
+        "maximum_lateral_shift": 8,
+        "amplitude_scale": [
+          0.9,
+          1.1
+        ],
+        "strong_noise_std": 0.03,
+        "local_mask_fraction": 0.05
+      }
+    },
+    "pseudo_label": {
+      "enabled": true,
+      "retain_generations": 2,
+      "threshold_start": 0.95,
+      "threshold_end": 0.85,
+      "threshold_floor": 0.8,
+      "class_threshold_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.02,
+        -0.02
+      ],
+      "tta_views": 6,
+      "maximum_normalized_entropy": 0.35,
+      "maximum_view_variance": 0.01,
+      "minimum_view_agreement": 0.83,
+      "require_teacher_student_agreement": true,
+      "minimum_prototype_similarity": 0.55,
+      "variance_weight_scale": 0.02,
+      "maximum_class_fraction": 0.35,
+      "maximum_new_pixel_fraction_per_refresh": 0.1,
+      "maximum_new_pixels_per_refresh": null,
+      "temperature_calibration_source": "labeled_train",
+      "fixed_temperature": 1.0,
+      "reliability_gate": true,
+      "reliability_weight": true,
+      "prototype_gate": true,
+      "prototype_weight": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "tf32": true,
+      "cudnn_benchmark": false
+    },
+    "ablation": {
+      "budget": "matched_steps",
+      "training_weight_mode": "uniform",
+      "snapshot_sections": 3,
+      "id": "R7"
+    }
+  }
+}
